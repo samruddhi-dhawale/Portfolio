@@ -1,0 +1,163 @@
+.about {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1e1e1e, #0f0f0f);
+  color: white;
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.about h2 {
+  font-size: 2.8rem;
+  margin-bottom: 20px;
+  color: #ffffff;
+  position: relative;
+}
+
+/* underline like projects */
+.about h2::after {
+  content: "";
+  width: 80px;
+  height: 4px;
+  background-color: #007bff;
+  display: block;
+  margin: 15px auto 0;
+  border-radius: 2px;
+}
+
+.about p {
+  font-size: 1.1rem;
+  max-width: 900px;
+  margin: 30px auto 60px;
+  line-height: 1.8;
+  color: #d0d0d0;
+}
+
+/* ================= SKILLS ================= */
+
+.skills h3 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+}
+
+.skill-cards {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.skill-card {
+  background: #161616;
+  color: #aad4ff;
+  padding: 15px 28px;
+  border-radius: 14px;
+  font-weight: 600;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+/* glow border */
+.skill-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #007bff, transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box,
+                linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.skill-card:hover::before {
+  opacity: 1;
+}
+
+.skill-card:hover {
+  transform: translateY(-8px);
+  color: #ffffff;
+}
+
+/* ================= TIMELINE ================= */
+
+.timeline {
+  margin-top: 80px;
+}
+
+.timeline h3 {
+  font-size: 2rem;
+  margin-bottom: 40px;
+}
+
+.timeline-cards {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.timeline-card {
+  background: #161616;
+  padding: 25px 30px;
+  border-radius: 16px;
+  min-width: 220px;
+  text-align: left;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+/* border glow */
+.timeline-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #007bff, transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box,
+                linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.timeline-card:hover::before {
+  opacity: 1;
+}
+
+.timeline-card:hover {
+  transform: translateY(-10px);
+}
+
+.timeline-card .year {
+  font-weight: bold;
+  color: #aad4ff;
+  display: block;
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+}
+
+.timeline-card p {
+  color: #d0d0d0;
+  font-size: 0.95rem;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+  .about h2 {
+    font-size: 2.3rem;
+  }
+
+  .skills h3,
+  .timeline h3 {
+    font-size: 1.7rem;
+  }
+}

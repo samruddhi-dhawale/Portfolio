@@ -1,0 +1,111 @@
+.contact {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1e1e1e, #0f0f0f);
+  color: white;
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.contact h2 {
+  font-size: 2.8rem;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+/* underline like other pages */
+.contact h2::after {
+  content: "";
+  width: 80px;
+  height: 4px;
+  background-color: #007bff;
+  display: block;
+  margin: 15px auto 0;
+  border-radius: 2px;
+}
+
+/* Form Card */
+.contact form {
+  max-width: 420px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: #161616;
+  padding: 35px;
+  border-radius: 18px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  position: relative;
+}
+
+/* Glow border */
+.contact form::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #007bff, transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box,
+                linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.contact form:hover::before {
+  opacity: 1;
+}
+
+/* Inputs */
+.contact input,
+.contact textarea {
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  font-size: 0.95rem;
+  background: #1f1f1f;
+  color: white;
+  transition: border 0.3s, box-shadow 0.3s;
+}
+
+.contact input::placeholder,
+.contact textarea::placeholder {
+  color: #9c9c9c;
+}
+
+.contact input:focus,
+.contact textarea:focus {
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.5);
+}
+
+/* Button */
+.contact button {
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background-color: #007bff;
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.contact button:hover {
+  background-color: #0056b3;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .contact h2 {
+    font-size: 2.3rem;
+  }
+
+  .contact form {
+    padding: 30px;
+  }
+}
